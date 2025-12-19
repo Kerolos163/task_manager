@@ -7,5 +7,9 @@ abstract class AppStrings {
   static const String notCompletedTasks = 'Not Completed Tasks';
   static const String taskTitleError = 'Please enter Task Title';
   static const String taskDescriptionError = 'Please enter Task Description';
+  static const String deleteTask = 'Delete Task';
+  static const String deleteTaskConfirmation = 'Are you sure you want to delete this task?';
+  static const String cancel = 'Cancel';
+  static const String delete = 'Delete';
   static const String save = 'Save';
 }

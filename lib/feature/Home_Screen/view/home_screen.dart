@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import '../../../core/utils/app_strings.dart';
 import '../../../core/utils/service_locator.dart';
@@ -7,6 +8,7 @@ import '../viewmodel/cubit.dart';
 import '../viewmodel/state.dart';
 import 'widget/custom_floating_action_button.dart';
 import 'widget/custom_model_sheet_body.dart';
+import 'widget/custom_task_widget.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -19,7 +21,24 @@ class HomeScreen extends StatelessWidget {
         builder: (context, state) {
           return Scaffold(
             appBar: AppBar(title: Text(AppStrings.welcomeMessage)),
-            body: const Center(child: Text(AppStrings.welcomeMessage)),
+            body: BlocBuilder<HomeCubit, HomeState>(
+              builder: (context, state) {
+                return MasonryGridView.count(
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.all(10),
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 5,
+                  crossAxisSpacing: 5,
+                  itemCount: HomeCubit.get(context).tasks.length,
+                  itemBuilder: (context, index) {
+                    return CustomTaskWidget(
+                      index: index,
+                      homeCubit: HomeCubit.get(context),
+                    );
+                  },
+                );
+              },
+            ),
             floatingActionButton: CustomFloatingActionButton(
               onPressed: () => showModalBottomSheet(
                 context: context,

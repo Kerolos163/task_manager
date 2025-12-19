@@ -12,10 +12,10 @@ class TaskLocalService {
   }
 
   Future<void> addTask(TaskModel task) async {
-    await box.put(task.createdAt.toString(), task);
+    await box.put(task.id, task);
   }
 
   Future<void> deleteTask(TaskModel task) async {
-    await box.delete(task.createdAt.toString());
+    await box.delete(task.id);
   }
 }

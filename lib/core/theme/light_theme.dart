@@ -6,8 +6,8 @@ ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
   colorScheme: ColorScheme.light(
     primary: Color(0xFF4A70A9),
-    primaryContainer: Color(0xFFFFFFFF),
-    secondary: Color(0xFF3A4640),
+    primaryContainer: Color(0xFF8FABD4),
+    secondary: Color(0xFFEFECE3),
   ),
   scaffoldBackgroundColor: Colors.white,
   appBarTheme: AppBarTheme(
@@ -45,7 +45,12 @@ ThemeData lightTheme = ThemeData(
     ),
     bodySmall: TextStyle(
       color: Color(0xFFF1F3E0),
-      fontSize: 14.sp,
+      fontSize: 11.sp,
+      fontWeight: FontWeight.w400,
+    ),
+    bodyLarge: TextStyle(
+      color: Color(0xFFF1F3E0),
+      fontSize: 20.sp,
       fontWeight: FontWeight.w400,
     ),
   ),
