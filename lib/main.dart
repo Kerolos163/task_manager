@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:task_manager/core/theme/light_theme.dart';
-import 'package:task_manager/feature/Home_Screen/view/home_screen.dart';
+import 'core/theme/light_theme.dart';
+import 'feature/Home_Screen/view/home_screen.dart';
+
+import 'core/utils/service_locator.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  ServiceLocator.init();
   runApp(const MyApp());
 }
 

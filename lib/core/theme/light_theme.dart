@@ -52,7 +52,7 @@ ThemeData lightTheme = ThemeData(
   inputDecorationTheme: InputDecorationTheme(
     hintStyle: TextStyle(color: Color(0xFF9E9E9E)),
     filled: true,
-    fillColor: Color(0xFFF4F6F8),
+    fillColor: Colors.white,
     focusColor: Color(0xFFD1D5DB),
     errorBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
@@ -60,11 +60,11 @@ ThemeData lightTheme = ThemeData(
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
-      borderSide: BorderSide(color: Color(0xFFD1D5DB), width: 1),
+      borderSide: BorderSide(color: Color(0xFF8FABD4), width: 1),
     ),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
-      borderSide: BorderSide(color: Color(0xFFD1D5DB), width: 1),
+      borderSide: BorderSide(color: Color(0xFFD1D5DB), width: 1.5),
     ),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(8),
