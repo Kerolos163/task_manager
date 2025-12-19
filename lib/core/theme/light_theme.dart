@@ -89,12 +89,6 @@ ThemeData lightTheme = ThemeData(
     selectionColor: Color(0x5E005B9C),
     selectionHandleColor: Color(0xFF4A70A9),
   ),
-  bottomNavigationBarTheme: BottomNavigationBarThemeData(
-    backgroundColor: Colors.white,
-    type: BottomNavigationBarType.fixed,
-    unselectedItemColor: Color(0xFF3A4640),
-    selectedItemColor: Color(0xFF4A70A9),
-  ),
   dropdownMenuTheme: DropdownMenuThemeData(
     textStyle: TextStyle(
       color: Color(0xFF4A70A9),

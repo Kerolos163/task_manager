@@ -1,14 +1,47 @@
+import 'dart:developer';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive/hive.dart';
+
+import '../../../core/service/task_local_service.dart';
+import '../model/task_model.dart';
 import 'state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit() : super(HomeInitial());
-
+  final TaskLocalService taskLocalService;
+  HomeCubit(this.taskLocalService) : super(HomeInitial()) {
+    getAllTasks();
+  }
   static HomeCubit get(context) => BlocProvider.of(context);
 
   bool showIsCompleted = false;
+  List<TaskModel> tasks = [];
+  late Box<TaskModel> taskBox;
+
   void toggleShowIsCompleted() {
     showIsCompleted = !showIsCompleted;
     emit(TaskCompletedState());
+  }
+
+  void addTask({required TaskModel task}) async {
+    try {
+      emit(AddTaskLoadingState());
+      await taskLocalService.addTask(task);
+      emit(AddTaskSuccessState());
+      getAllTasks();
+    } on Exception catch (e) {
+      emit(AddTaskErrorState(e.toString()));
+    }
+  }
+
+  void getAllTasks() {
+    try {
+      emit(GetAllTasksLoadingState());
+      tasks = taskLocalService.getAllTasks();
+      log(tasks.toString());
+      emit(GetAllTasksSuccessState());
+    } on Exception catch (e) {
+      emit(GetAllTasksErrorState(e.toString()));
+    }
   }
 }
