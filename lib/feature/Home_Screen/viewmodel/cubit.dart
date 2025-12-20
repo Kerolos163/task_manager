@@ -11,9 +11,10 @@ import 'state.dart';
 class HomeCubit extends Cubit<HomeState> {
   final AppDatabase db;
   HomeCubit(this.db) : super(HomeInitial()) {
-    getAllTasks();
+    listenToTasks();
   }
   static HomeCubit get(context) => BlocProvider.of(context);
+  StreamSubscription<List<TaskModel>>? _sub;
 
   bool showIsCompleted = false;
   String selectedValue = 'Work';
@@ -43,7 +44,6 @@ class HomeCubit extends Cubit<HomeState> {
       emit(AddTaskLoadingState());
       await db.createTask(task.toCompanion());
       emit(AddTaskSuccessState());
-      await getAllTasks();
     } on Exception catch (e) {
       emit(AddTaskErrorState(e.toString()));
     }
@@ -63,13 +63,21 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
+  void listenToTasks() {
+    _sub?.cancel();
+    _sub = db.watchTasks().listen((tasksList) {
+      tasks = tasksList;
+      searchTasks();
+      emit(GetAllTasksSuccessState());
+    });
+  }
+
   Future<void> deleteTask({required TaskModel taskModel}) async {
     try {
       emit(DeleteTaskLoadingState());
       log(taskModel.toString());
       await db.deleteTask(taskModel.toDriftTask());
       emit(DeleteTaskSuccessState());
-      getAllTasks();
     } on Exception catch (e) {
       emit(DeleteTaskErrorState(e.toString()));
     }
@@ -81,7 +89,6 @@ class HomeCubit extends Cubit<HomeState> {
       emit(UpdateTaskLoadingState());
       await db.updateTask(taskModel.toDriftTask());
       emit(UpdateTaskSuccessState());
-      getAllTasks();
     } on Exception catch (e) {
       emit(UpdateTaskErrorState(e.toString()));
     }

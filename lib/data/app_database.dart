@@ -1,8 +1,9 @@
 import 'dart:io';
-
+import '../core/extensions/task.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path_provider/path_provider.dart';
+import '../feature/Home_Screen/model/task_model.dart';
 import 'tasks_table.dart';
 import 'package:path/path.dart' as p;
 part 'app_database.g.dart';
@@ -29,6 +30,12 @@ class AppDatabase extends _$AppDatabase {
 
   Future<List<Task>> getAllTasks() {
     return select(tasks).get();
+  }
+
+  Stream<List<TaskModel>> watchTasks() {
+    return select(
+      tasks,
+    ).watch().map((rows) => rows.map((e) => e.toModel()).toList());
   }
 
   Future<bool> updateTask(Task task) {
