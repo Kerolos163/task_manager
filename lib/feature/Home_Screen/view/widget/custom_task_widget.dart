@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:task_manager/core/utils/app_strings.dart';
+import '../../../../core/utils/app_strings.dart';
 
 import '../../viewmodel/cubit.dart';
 

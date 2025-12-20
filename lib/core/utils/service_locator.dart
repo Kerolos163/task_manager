@@ -1,6 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:task_manager/core/utils/constant.dart';
+import 'constant.dart';
 
 import '../../feature/Home_Screen/model/task_model.dart';
 import '../../feature/Home_Screen/viewmodel/cubit.dart';
