@@ -15,6 +15,8 @@ class TaskModel extends Equatable {
   final DateTime createdAt;
   @HiveField(4)
   final bool isCompleted;
+  @HiveField(5)
+  final String type;
 
   const TaskModel({
     this.id,
@@ -22,6 +24,7 @@ class TaskModel extends Equatable {
     required this.description,
     required this.createdAt,
     this.isCompleted = false,
+    required this.type,
   });
 
   TaskModel copyWith({
@@ -37,9 +40,10 @@ class TaskModel extends Equatable {
       description: description ?? this.description,
       createdAt: createdAt ?? this.createdAt,
       isCompleted: isCompleted ?? this.isCompleted,
+      type: type,
     );
   }
 
   @override
-  List<Object?> get props => [id, title, description, createdAt, isCompleted];
+  List<Object?> get props => [id, title, description, createdAt, isCompleted, type];
 }

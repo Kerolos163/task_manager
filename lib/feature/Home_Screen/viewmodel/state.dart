@@ -43,3 +43,5 @@ class UpdateTaskErrorState extends HomeState {
 
   UpdateTaskErrorState(this.error);
 }
+
+class ChangeSelectedValueState extends HomeState {}

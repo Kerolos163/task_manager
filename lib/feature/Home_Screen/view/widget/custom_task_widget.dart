@@ -27,7 +27,7 @@ class CustomTaskWidget extends StatelessWidget {
                 : Theme.of(context).colorScheme.primaryContainer,
           ),
 
-          height: index.isEven ? 200 : 250,
+          height: index.isEven ? 250 : 300,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.end,

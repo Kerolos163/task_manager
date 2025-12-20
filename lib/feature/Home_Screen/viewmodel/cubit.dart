@@ -15,12 +15,19 @@ class HomeCubit extends Cubit<HomeState> {
   static HomeCubit get(context) => BlocProvider.of(context);
 
   bool showIsCompleted = false;
+  String selectedValue = 'Work';
+  List<String> taskTypes = ['Work', 'Personal'];
   List<TaskModel> tasks = [];
   late Box<TaskModel> taskBox;
 
   void toggleShowIsCompleted() {
     showIsCompleted = !showIsCompleted;
     emit(TaskCompletedState());
+  }
+
+  void changeSelectedValue(String value) {
+    selectedValue = value;
+    emit(ChangeSelectedValueState());
   }
 
   void addTask({required TaskModel task}) async {

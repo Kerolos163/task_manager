@@ -31,6 +31,7 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
       text: widget.taskModel?.description ?? '',
     );
     getIt<HomeCubit>().showIsCompleted = widget.taskModel?.isCompleted ?? false;
+    getIt<HomeCubit>().selectedValue = widget.taskModel?.type ?? getIt<HomeCubit>().selectedValue;
     _formKey = GlobalKey<FormState>();
     super.initState();
   }
@@ -90,6 +91,23 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
                           },
                           maxLines: 4,
                         ),
+                        SizedBox(height: 12),
+                        DropdownButton<String>(
+                          value: HomeCubit.get(context).selectedValue,
+                          items: [
+                            ...HomeCubit.get(context).taskTypes.map(
+                              (type) => DropdownMenuItem(
+                                value: type,
+                                child: Text(type),
+                              ),
+                            ),
+                          ],
+                          onChanged: (value) {
+                            if (value != null) {
+                              HomeCubit.get(context).changeSelectedValue(value);
+                            }
+                          },
+                        ),
                         const SizedBox(height: 20),
                         Align(
                           alignment: Alignment.topRight,
@@ -137,6 +155,7 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
           description: descriptionController.text.trim(),
           isCompleted: HomeCubit.get(context).showIsCompleted,
           createdAt: DateTime.now(),
+          type: HomeCubit.get(context).selectedValue,
         ),
       );
       Navigator.pop(context);
@@ -152,6 +171,7 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
           description: descriptionController.text.trim(),
           isCompleted: HomeCubit.get(context).showIsCompleted,
           createdAt: DateTime.now(),
+          type: HomeCubit.get(context).selectedValue,
         ),
       );
       Navigator.pop(context);
