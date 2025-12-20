@@ -12,7 +12,7 @@ ThemeData lightTheme = ThemeData(
   scaffoldBackgroundColor: Colors.white,
   appBarTheme: AppBarTheme(
     backgroundColor: Colors.white,
-    titleTextStyle: TextStyle(color: Color(0xFF4A70A9), fontSize: 22.sp),
+    titleTextStyle: TextStyle(color: Color(0xFF4A70A9), fontSize: 17.sp),
     iconTheme: IconThemeData(color: Color(0xFF4A70A9)),
     centerTitle: true,
   ),

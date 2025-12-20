@@ -30,7 +30,8 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
       text: widget.taskModel?.description ?? '',
     );
     getIt<HomeCubit>().showIsCompleted = widget.taskModel?.isCompleted ?? false;
-    getIt<HomeCubit>().selectedValue = widget.taskModel?.type ?? getIt<HomeCubit>().selectedValue;
+    getIt<HomeCubit>().selectedValue =
+        widget.taskModel?.type ?? getIt<HomeCubit>().selectedValue;
     _formKey = GlobalKey<FormState>();
     super.initState();
   }
@@ -97,7 +98,11 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
                             ...HomeCubit.get(context).taskTypes.map(
                               (type) => DropdownMenuItem(
                                 value: type,
-                                child: Text(type),
+                                child: Text(
+                                  type,
+                                  style: Theme.of(context).textTheme.bodyMedium
+                                      ?.copyWith(color: Colors.black),
+                                ),
                               ),
                             ),
                           ],
