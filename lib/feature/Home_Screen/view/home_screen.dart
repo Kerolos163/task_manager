@@ -7,6 +7,7 @@ import '../../../core/utils/service_locator.dart';
 import '../model/task_model.dart';
 import '../viewmodel/cubit.dart';
 import '../viewmodel/state.dart';
+import 'search_screen.dart';
 import 'widget/custom_floating_action_button.dart';
 import 'widget/custom_model_sheet_body.dart';
 import 'widget/custom_task_widget.dart';
@@ -21,7 +22,22 @@ class HomeScreen extends StatelessWidget {
       child: BlocBuilder<HomeCubit, HomeState>(
         builder: (context, state) {
           return Scaffold(
-            appBar: AppBar(title: Text(AppStrings.welcomeMessage)),
+            appBar: AppBar(
+              title: Text(AppStrings.welcomeMessage),
+              actions: [
+                IconButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SearchScreen(),
+                      ),
+                    );
+                  },
+                  icon: Icon(Icons.search),
+                ),
+              ],
+            ),
             body: BlocBuilder<HomeCubit, HomeState>(
               builder: (context, state) {
                 return MasonryGridView.count(

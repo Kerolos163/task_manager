@@ -13,7 +13,7 @@ ThemeData lightTheme = ThemeData(
   appBarTheme: AppBarTheme(
     backgroundColor: Colors.white,
     titleTextStyle: TextStyle(color: Color(0xFF4A70A9), fontSize: 22.sp),
-    iconTheme: IconThemeData(color: Colors.white),
+    iconTheme: IconThemeData(color: Color(0xFF4A70A9)),
     centerTitle: true,
   ),
   elevatedButtonTheme: ElevatedButtonThemeData(

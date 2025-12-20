@@ -13,4 +13,5 @@ abstract class AppStrings {
   static const String delete = 'Delete';
   static const String editTask = 'Edit Task';
   static const String save = 'Save';
+  static const String searchTasks = 'Search tasks...';
 }
