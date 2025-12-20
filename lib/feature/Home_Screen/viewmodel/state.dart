@@ -49,3 +49,7 @@ class ChangeSelectedValueState extends HomeState {}
 class SearchTasksState extends HomeState {}
 
 class PercentCalculatedState extends HomeState {}
+
+class ChangeSelectedFilterTypeState extends HomeState {}
+
+class SortByDateState extends HomeState {}

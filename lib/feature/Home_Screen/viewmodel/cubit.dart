@@ -14,7 +14,6 @@ class HomeCubit extends Cubit<HomeState> {
     listenToTasks();
   }
   static HomeCubit get(context) => BlocProvider.of(context);
-  StreamSubscription<List<TaskModel>>? _sub;
 
   bool showIsCompleted = false;
   String selectedValue = 'Work';
@@ -23,7 +22,34 @@ class HomeCubit extends Cubit<HomeState> {
   String searchValue = '';
   Timer? debounce;
   double percent = 0.0;
-  StreamSubscription<List<TaskModel>>? _searchSubscription;
+  StreamSubscription<List<TaskModel>>? _subscription;
+
+  String? selectedFilterType;
+  String ascending = "Ascending";
+
+  void changeSelectedFilterType(String? type) {
+    log(type ?? "null");
+    log(selectedFilterType ?? "null");
+
+    log("${type == selectedFilterType}");
+    if (type == selectedFilterType) {
+      selectedFilterType = null;
+    } else {
+      selectedFilterType = type;
+    }
+    listenToTasks();
+    emit(ChangeSelectedFilterTypeState());
+  }
+
+  void sortByDate({required String type}) {
+    if (type == 'Descending') {
+      ascending = "Descending";
+    } else {
+      ascending = "Ascending";
+    }
+    listenToTasks();
+    emit(SortByDateState());
+  }
 
   void toggleShowIsCompleted() {
     showIsCompleted = !showIsCompleted;
@@ -59,15 +85,17 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   void listenToTasks() {
-    _sub?.cancel();
-    _sub = db.watchTasks().listen((tasksList) {
-      tasks = tasksList;
-      calculatePercent(
-        tasks.where((task) => task.isCompleted).length,
-        tasks.length,
-      );
-      emit(GetAllTasksSuccessState());
-    });
+    _subscription?.cancel();
+    _subscription = db
+        .watchTasks(type: selectedFilterType, ascending: ascending == "Ascending")
+        .listen((tasksList) {
+          tasks = tasksList;
+          calculatePercent(
+            tasks.where((task) => task.isCompleted).length,
+            tasks.length,
+          );
+          emit(GetAllTasksSuccessState());
+        });
   }
 
   void calculatePercent(int completedTasks, int totalTasks) {
@@ -109,19 +137,11 @@ class HomeCubit extends Cubit<HomeState> {
   }) {
     if (debounce?.isActive ?? false) debounce?.cancel();
     debounce = Timer(const Duration(milliseconds: 500), () {
-      _searchSubscription?.cancel();
-
-      _searchSubscription = db
-          .watchTasks(
-            keyword: keyword,
-            isCompleted: showIsCompleted,
-            type: selectedValue,
-            ascending: ascending,
-          )
-          .listen((tasksList) {
-            tasks = tasksList;
-            emit(GetAllTasksSuccessState());
-          });
+      _subscription?.cancel();
+      _subscription = db.watchTasks(keyword: keyword).listen((tasksList) {
+        tasks = tasksList;
+        emit(GetAllTasksSuccessState());
+      });
     });
   }
 

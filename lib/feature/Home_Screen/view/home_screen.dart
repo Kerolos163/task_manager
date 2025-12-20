@@ -7,6 +7,7 @@ import '../../../core/utils/service_locator.dart';
 import '../model/task_model.dart';
 import '../viewmodel/cubit.dart';
 import '../viewmodel/state.dart';
+import 'widget/custom_drawer_widget.dart';
 import 'widget/custom_floating_action_button.dart';
 import 'widget/custom_model_sheet_body.dart';
 import 'widget/custom_task_widget.dart';
@@ -31,12 +32,16 @@ class HomeScreen extends StatelessWidget {
                 ),
               ],
             ),
+            drawer: CustomDrawerWidget(),
             body: BlocBuilder<HomeCubit, HomeState>(
               builder: (context, state) {
                 return Column(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 8,
+                      ),
                       child: TextField(
                         style: Theme.of(
                           context,
@@ -69,7 +74,6 @@ class HomeScreen extends StatelessWidget {
                               isCompleted: HomeCubit.get(
                                 context,
                               ).tasks[index].isCompleted,
-
                               index: index,
                               homeCubit: HomeCubit.get(context),
                             ),
