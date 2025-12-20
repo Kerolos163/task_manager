@@ -43,7 +43,6 @@ class HomeCubit extends Cubit<HomeState> {
 
   void getAllTasks() {
     try {
-      tasks = [];
       emit(GetAllTasksLoadingState());
       tasks = taskLocalService.getAllTasks();
       tasks.sort((a, b) => b.createdAt.compareTo(a.createdAt));

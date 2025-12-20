@@ -33,6 +33,7 @@ class TaskModel extends Equatable {
     String? description,
     DateTime? createdAt,
     bool? isCompleted,
+    String? type,
   }) {
     return TaskModel(
       id: id ?? this.id,
@@ -40,10 +41,17 @@ class TaskModel extends Equatable {
       description: description ?? this.description,
       createdAt: createdAt ?? this.createdAt,
       isCompleted: isCompleted ?? this.isCompleted,
-      type: type,
+      type: type ?? this.type,
     );
   }
 
   @override
-  List<Object?> get props => [id, title, description, createdAt, isCompleted, type];
+  List<Object?> get props => [
+    id,
+    title,
+    description,
+    createdAt,
+    isCompleted,
+    type,
+  ];
 }

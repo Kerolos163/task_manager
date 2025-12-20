@@ -35,7 +35,7 @@ ThemeData lightTheme = ThemeData(
   textTheme: TextTheme(
     headlineLarge: TextStyle(
       color: Color(0xFFF1F3E0),
-      fontSize: 32.sp,
+      fontSize: 28.sp,
       fontWeight: FontWeight.bold,
     ),
     bodyMedium: TextStyle(
