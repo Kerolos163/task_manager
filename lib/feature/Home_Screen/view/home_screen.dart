@@ -27,6 +27,7 @@ class HomeScreen extends StatelessWidget {
               actions: [
                 IconButton(
                   onPressed: () {
+                    getIt<HomeCubit>().setSearchedValue('');
                     Navigator.push(
                       context,
                       MaterialPageRoute(
