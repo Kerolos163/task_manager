@@ -21,8 +21,8 @@ class HomeCubit extends Cubit<HomeState> {
   List<String> taskTypes = ['Work', 'Personal'];
   List<TaskModel> tasks = [];
   String searchValue = '';
-  List<TaskModel> searchedTasks = [];
   Timer? debounce;
+  StreamSubscription<List<TaskModel>>? _searchSubscription;
 
   void toggleShowIsCompleted() {
     showIsCompleted = !showIsCompleted;
@@ -36,7 +36,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   void setSearchedValue(String value) {
     searchValue = value;
-    searchTasks();
+    // searchTasks();
   }
 
   void addTask({required TaskModel task}) async {
@@ -56,7 +56,6 @@ class HomeCubit extends Cubit<HomeState> {
       final dbTasks = await db.getAllTasks();
       tasks = dbTasks.map((task) => task.toModel()).toList();
       tasks.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      searchTasks();
       emit(GetAllTasksSuccessState());
     } on Exception catch (e) {
       emit(GetAllTasksErrorState(e.toString()));
@@ -67,7 +66,6 @@ class HomeCubit extends Cubit<HomeState> {
     _sub?.cancel();
     _sub = db.watchTasks().listen((tasksList) {
       tasks = tasksList;
-      searchTasks();
       emit(GetAllTasksSuccessState());
     });
   }
@@ -94,26 +92,27 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  void searchTasks() {
+  void searchTasksInDb({
+    String? keyword,
+    bool? showIsCompleted,
+    String? selectedValue,
+    bool ascending = true,
+  }) {
     if (debounce?.isActive ?? false) debounce?.cancel();
-    debounce = Timer(const Duration(milliseconds: 350), () {
-      if (searchValue.isEmpty) {
-        searchedTasks = [];
-      } else {
-        searchedTasks = tasks
-            .where(
-              (task) =>
-                  task.title.toLowerCase().contains(
-                    searchValue.toLowerCase(),
-                  ) ||
-                  task.description.toLowerCase().contains(
-                    searchValue.toLowerCase(),
-                  ),
-            )
-            .toList();
-        log(searchedTasks.toString());
-      }
-      emit(SearchTasksState());
+    debounce = Timer(const Duration(milliseconds: 500), () {
+      _searchSubscription?.cancel();
+
+      _searchSubscription = db
+          .watchTasks(
+            keyword: keyword,
+            isCompleted: showIsCompleted,
+            type: selectedValue,
+            ascending: ascending,
+          )
+          .listen((tasksList) {
+            tasks = tasksList;
+            emit(GetAllTasksSuccessState());
+          });
     });
   }
 

@@ -168,7 +168,7 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
           title: titleController.text.trim(),
           description: descriptionController.text.trim(),
           isCompleted: HomeCubit.get(context).showIsCompleted,
-          createdAt: DateTime.now(),
+          createdAt: DateTime.parse(widget.taskModel!.createdAt.toString()),
           type: HomeCubit.get(context).selectedValue,
         ),
       );

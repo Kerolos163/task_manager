@@ -7,7 +7,6 @@ import '../../../core/utils/service_locator.dart';
 import '../model/task_model.dart';
 import '../viewmodel/cubit.dart';
 import '../viewmodel/state.dart';
-import 'search_screen.dart';
 import 'widget/custom_floating_action_button.dart';
 import 'widget/custom_model_sheet_body.dart';
 import 'widget/custom_task_widget.dart';
@@ -22,47 +21,57 @@ class HomeScreen extends StatelessWidget {
       child: BlocBuilder<HomeCubit, HomeState>(
         builder: (context, state) {
           return Scaffold(
-            appBar: AppBar(
-              title: Text(AppStrings.welcomeMessage),
-              actions: [
-                IconButton(
-                  onPressed: () {
-                    getIt<HomeCubit>().setSearchedValue('');
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const SearchScreen(),
-                      ),
-                    );
-                  },
-                  icon: Icon(Icons.search),
-                ),
+            appBar: AppBar(title: Text(AppStrings.welcomeMessage), actions: [
+                
               ],
             ),
             body: BlocBuilder<HomeCubit, HomeState>(
               builder: (context, state) {
-                return MasonryGridView.count(
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.all(10),
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 5,
-                  crossAxisSpacing: 5,
-                  itemCount: HomeCubit.get(context).tasks.length,
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: () => openBottonSheet(
-                        context,
-                        taskModel: HomeCubit.get(context).tasks[index],
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: TextField(
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodyMedium?.copyWith(color: Colors.black),
+                        decoration: InputDecoration(
+                          hintText: AppStrings.searchTasks,
+                          prefixIcon: Icon(Icons.search),
+                        ),
+                        onChanged: (value) => HomeCubit.get(
+                          context,
+                        ).searchTasksInDb(keyword: value),
                       ),
-                      child: CustomTaskWidget(
-                        task: HomeCubit.get(context).tasks[index],
-                        isCompleted: HomeCubit.get(context).tasks[index].isCompleted,
-                        
-                        index: index,
-                        homeCubit: HomeCubit.get(context),
+                    ),
+                    Expanded(
+                      child: MasonryGridView.count(
+                        physics: const BouncingScrollPhysics(),
+                        padding: const EdgeInsets.all(10),
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 5,
+                        crossAxisSpacing: 5,
+                        itemCount: HomeCubit.get(context).tasks.length,
+                        itemBuilder: (context, index) {
+                          return GestureDetector(
+                            onTap: () => openBottonSheet(
+                              context,
+                              taskModel: HomeCubit.get(context).tasks[index],
+                            ),
+                            child: CustomTaskWidget(
+                              task: HomeCubit.get(context).tasks[index],
+                              isCompleted: HomeCubit.get(
+                                context,
+                              ).tasks[index].isCompleted,
+
+                              index: index,
+                              homeCubit: HomeCubit.get(context),
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
+                    ),
+                  ],
                 );
               },
             ),

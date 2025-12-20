@@ -32,10 +32,35 @@ class AppDatabase extends _$AppDatabase {
     return select(tasks).get();
   }
 
-  Stream<List<TaskModel>> watchTasks() {
-    return select(
-      tasks,
-    ).watch().map((rows) => rows.map((e) => e.toModel()).toList());
+  Stream<List<TaskModel>> watchTasks({
+    String? keyword,
+    bool? isCompleted,
+    String? type,
+    bool ascending = true,
+  }) {
+    final query = select(tasks);
+
+    if (keyword != null && keyword.isNotEmpty) {
+      query.where(
+        (tbl) =>
+            (tbl.title.like('%$keyword%') | tbl.description.like('%$keyword%')),
+      );
+    }
+
+    if (isCompleted != null) {
+      query.where((tbl) => tbl.isCompleted.equals(isCompleted));
+    }
+
+    if (type != null && type.isNotEmpty) {
+      query.where((tbl) => tbl.type.equals(type));
+    }
+
+    if (ascending) {
+      query.orderBy([(tbl) => OrderingTerm.asc(tbl.createdAt)]);
+    } else {
+      query.orderBy([(tbl) => OrderingTerm.desc(tbl.createdAt)]);
+    }
+    return query.watch().map((rows) => rows.map((e) => e.toModel()).toList());
   }
 
   Future<bool> updateTask(Task task) {
