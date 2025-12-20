@@ -4,7 +4,7 @@ import '../../data/app_database.dart';
 import '../../feature/Home_Screen/model/task_model.dart';
 
 List<TaskModel> dummyData = List.generate(
-  50,
+  10000,
   (index) => TaskModel(
     title: 'Task ${index + 1}',
     description: 'Description ${index + 1}',

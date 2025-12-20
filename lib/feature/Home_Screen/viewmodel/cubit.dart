@@ -29,10 +29,6 @@ class HomeCubit extends Cubit<HomeState> {
   String ascending = "Ascending";
 
   void changeSelectedFilterType(String? type) {
-    log(type ?? "null");
-    log(selectedFilterType ?? "null");
-
-    log("${type == selectedFilterType}");
     if (type == selectedFilterType) {
       selectedFilterType = null;
     } else {
