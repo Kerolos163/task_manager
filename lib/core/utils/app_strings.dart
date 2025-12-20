@@ -11,5 +11,6 @@ abstract class AppStrings {
   static const String deleteTaskConfirmation = 'Are you sure you want to delete this task?';
   static const String cancel = 'Cancel';
   static const String delete = 'Delete';
+  static const String editTask = 'Edit Task';
   static const String save = 'Save';
 }

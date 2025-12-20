@@ -18,4 +18,8 @@ class TaskLocalService {
   Future<void> deleteTask(TaskModel task) async {
     await box.delete(task.id);
   }
+
+  Future<void> updateTask(TaskModel task) async {
+    await box.put(task.id, task);
+  }
 }

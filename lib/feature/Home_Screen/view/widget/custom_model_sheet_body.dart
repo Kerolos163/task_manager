@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,7 +12,8 @@ import '../../viewmodel/state.dart';
 import 'custom_switcher_widget.dart';
 
 class CustomModelSheetBody extends StatefulWidget {
-  const CustomModelSheetBody({super.key});
+  const CustomModelSheetBody({super.key, this.taskModel});
+  final TaskModel? taskModel;
 
   @override
   State<CustomModelSheetBody> createState() => _CustomModelSheetBodyState();
@@ -23,8 +25,13 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
   late GlobalKey<FormState> _formKey;
   @override
   void initState() {
-    titleController = TextEditingController();
-    descriptionController = TextEditingController();
+    titleController = TextEditingController(
+      text: widget.taskModel?.title ?? '',
+    );
+    descriptionController = TextEditingController(
+      text: widget.taskModel?.description ?? '',
+    );
+    getIt<HomeCubit>().showIsCompleted = widget.taskModel?.isCompleted ?? false;
     _formKey = GlobalKey<FormState>();
     super.initState();
   }
@@ -96,7 +103,9 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
                   ),
                   SizedBox(height: 16),
                   ElevatedButton(
-                    onPressed: () => saveTask(context: context),
+                    onPressed: () => widget.taskModel != null
+                        ? editTask(context: context)
+                        : saveTask(context: context),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
                       shape: RoundedRectangleBorder(
@@ -104,7 +113,11 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
                       ),
                       minimumSize: Size(0.9.sw, 50.h),
                     ),
-                    child: Text(AppStrings.save),
+                    child: Text(
+                      widget.taskModel != null
+                          ? AppStrings.editTask
+                          : AppStrings.save,
+                    ),
                   ),
                   SizedBox(height: 24),
                 ],
@@ -121,6 +134,21 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
       HomeCubit.get(context).addTask(
         task: TaskModel(
           id: Uuid().v4(),
+          title: titleController.text.trim(),
+          description: descriptionController.text.trim(),
+          isCompleted: HomeCubit.get(context).showIsCompleted,
+          createdAt: DateTime.now(),
+        ),
+      );
+      Navigator.pop(context);
+    }
+  }
+
+  void editTask({required BuildContext context}) {
+    if (_formKey.currentState!.validate()) {
+      HomeCubit.get(context).updateTask(
+        taskModel: TaskModel(
+          id: widget.taskModel!.id,
           title: titleController.text.trim(),
           description: descriptionController.text.trim(),
           isCompleted: HomeCubit.get(context).showIsCompleted,

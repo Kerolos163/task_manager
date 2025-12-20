@@ -4,6 +4,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 import '../../../core/utils/app_strings.dart';
 import '../../../core/utils/service_locator.dart';
+import '../model/task_model.dart';
 import '../viewmodel/cubit.dart';
 import '../viewmodel/state.dart';
 import 'widget/custom_floating_action_button.dart';
@@ -31,27 +32,40 @@ class HomeScreen extends StatelessWidget {
                   crossAxisSpacing: 5,
                   itemCount: HomeCubit.get(context).tasks.length,
                   itemBuilder: (context, index) {
-                    return CustomTaskWidget(
-                      index: index,
-                      homeCubit: HomeCubit.get(context),
+                    return GestureDetector(
+                      onTap: () => openBottonSheet(
+                        context,
+                        taskModel: HomeCubit.get(context).tasks[index],
+                      ),
+                      child: CustomTaskWidget(
+                        index: index,
+                        homeCubit: HomeCubit.get(context),
+                      ),
                     );
                   },
                 );
               },
             ),
             floatingActionButton: CustomFloatingActionButton(
-              onPressed: () => showModalBottomSheet(
-                context: context,
-                showDragHandle: true,
-                isScrollControlled: true,
-                useSafeArea: true,
-                backgroundColor: Colors.white,
-                builder: (context) => CustomModelSheetBody(),
-              ),
+              onPressed: () => openBottonSheet(context),
             ),
           );
         },
       ),
+    );
+  }
+
+  Future<dynamic> openBottonSheet(
+    BuildContext context, {
+    TaskModel? taskModel,
+  }) {
+    return showModalBottomSheet(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.white,
+      builder: (context) => CustomModelSheetBody(taskModel: taskModel),
     );
   }
 }

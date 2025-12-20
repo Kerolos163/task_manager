@@ -33,3 +33,13 @@ class DeleteTaskErrorState extends HomeState {
 
   DeleteTaskErrorState(this.error);
 }
+
+class UpdateTaskLoadingState extends HomeState {}
+
+class UpdateTaskSuccessState extends HomeState {}
+
+class UpdateTaskErrorState extends HomeState {
+  final String error;
+
+  UpdateTaskErrorState(this.error);
+}

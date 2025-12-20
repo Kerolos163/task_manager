@@ -39,7 +39,7 @@ class HomeCubit extends Cubit<HomeState> {
       tasks = [];
       emit(GetAllTasksLoadingState());
       tasks = taskLocalService.getAllTasks();
-      log(tasks.toString());
+      tasks.sort((a, b) => b.createdAt.compareTo(a.createdAt));
       emit(GetAllTasksSuccessState());
     } on Exception catch (e) {
       emit(GetAllTasksErrorState(e.toString()));
@@ -55,6 +55,17 @@ class HomeCubit extends Cubit<HomeState> {
       getAllTasks();
     } on Exception catch (e) {
       emit(DeleteTaskErrorState(e.toString()));
+    }
+  }
+
+  Future<void> updateTask({required TaskModel taskModel}) async {
+    try {
+      emit(UpdateTaskLoadingState());
+      await taskLocalService.updateTask(taskModel);
+      emit(UpdateTaskSuccessState());
+      getAllTasks();
+    } on Exception catch (e) {
+      emit(UpdateTaskErrorState(e.toString()));
     }
   }
 }
