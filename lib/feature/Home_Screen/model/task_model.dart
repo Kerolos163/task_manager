@@ -1,21 +1,14 @@
+import 'package:drift/drift.dart';
 import 'package:equatable/equatable.dart';
-import 'package:hive/hive.dart';
 
-part 'task_model.g.dart';
+import '../../../data/app_database.dart';
 
-@HiveType(typeId: 0)
 class TaskModel extends Equatable {
-  @HiveField(0)
-  final String? id;
-  @HiveField(1)
+  final int? id;
   final String title;
-  @HiveField(2)
   final String description;
-  @HiveField(3)
   final DateTime createdAt;
-  @HiveField(4)
   final bool isCompleted;
-  @HiveField(5)
   final String type;
 
   const TaskModel({
@@ -28,7 +21,7 @@ class TaskModel extends Equatable {
   });
 
   TaskModel copyWith({
-    String? id,
+    int? id,
     String? title,
     String? description,
     DateTime? createdAt,
@@ -36,7 +29,6 @@ class TaskModel extends Equatable {
     String? type,
   }) {
     return TaskModel(
-      id: id ?? this.id,
       title: title ?? this.title,
       description: description ?? this.description,
       createdAt: createdAt ?? this.createdAt,
@@ -45,13 +37,29 @@ class TaskModel extends Equatable {
     );
   }
 
+  //? Convert TaskModel to TasksCompanion to fit Drift database operations
+  TasksCompanion toCompanion() {
+    return TasksCompanion(
+      title: Value(title),
+      description: Value(description),
+      createdAt: Value(createdAt),
+      isCompleted: Value(isCompleted),
+      type: Value(type),
+    );
+  }
+
+  //? Convert TaskModel to Task to fit Drift database operations
+  Task toDriftTask() {
+    return Task(
+      id: id!,
+      title: title,
+      description: description,
+      createdAt: createdAt,
+      isCompleted: isCompleted,
+      type: type,
+    );
+  }
+
   @override
-  List<Object?> get props => [
-    id,
-    title,
-    description,
-    createdAt,
-    isCompleted,
-    type,
-  ];
+  List<Object?> get props => [id, title, description, createdAt, isCompleted, type];
 }

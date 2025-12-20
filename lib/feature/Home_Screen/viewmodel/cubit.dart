@@ -1,15 +1,14 @@
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hive/hive.dart';
-
-import '../../../core/service/task_local_service.dart';
+import '../../../data/app_database.dart';
 import '../model/task_model.dart';
+import '../../../core/extensions/task.dart';
 import 'state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  final TaskLocalService taskLocalService;
-  HomeCubit(this.taskLocalService) : super(HomeInitial()) {
+  final AppDatabase db;
+  HomeCubit(this.db) : super(HomeInitial()) {
     getAllTasks();
   }
   static HomeCubit get(context) => BlocProvider.of(context);
@@ -18,7 +17,8 @@ class HomeCubit extends Cubit<HomeState> {
   String selectedValue = 'Work';
   List<String> taskTypes = ['Work', 'Personal'];
   List<TaskModel> tasks = [];
-  late Box<TaskModel> taskBox;
+  String searchValue = '';
+  List<TaskModel> searchedTasks = [];
 
   void toggleShowIsCompleted() {
     showIsCompleted = !showIsCompleted;
@@ -30,22 +30,31 @@ class HomeCubit extends Cubit<HomeState> {
     emit(ChangeSelectedValueState());
   }
 
+  void setSearchedValue(String value) {
+    searchValue = value;
+    filterTasks();
+    emit(SearchTasksState());
+  }
+
   void addTask({required TaskModel task}) async {
     try {
       emit(AddTaskLoadingState());
-      await taskLocalService.addTask(task);
+      await db.createTask(task.toCompanion());
       emit(AddTaskSuccessState());
-      getAllTasks();
+      await getAllTasks();
     } on Exception catch (e) {
       emit(AddTaskErrorState(e.toString()));
     }
   }
 
-  void getAllTasks() {
+  Future<void> getAllTasks() async {
     try {
       emit(GetAllTasksLoadingState());
-      tasks = taskLocalService.getAllTasks();
+      final dbTasks = await db.getAllTasks();
+      tasks = dbTasks.map((task) => task.toModel()).toList();
       tasks.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      log(tasks.toString());
+      filterTasks();
       emit(GetAllTasksSuccessState());
     } on Exception catch (e) {
       emit(GetAllTasksErrorState(e.toString()));
@@ -56,7 +65,7 @@ class HomeCubit extends Cubit<HomeState> {
     try {
       emit(DeleteTaskLoadingState());
       log(taskModel.toString());
-      await taskLocalService.deleteTask(taskModel);
+      await db.deleteTask(taskModel.toDriftTask());
       emit(DeleteTaskSuccessState());
       getAllTasks();
     } on Exception catch (e) {
@@ -65,13 +74,32 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   Future<void> updateTask({required TaskModel taskModel}) async {
+    log(taskModel.toString());
     try {
       emit(UpdateTaskLoadingState());
-      await taskLocalService.updateTask(taskModel);
+      await db.updateTask(taskModel.toDriftTask());
       emit(UpdateTaskSuccessState());
       getAllTasks();
     } on Exception catch (e) {
       emit(UpdateTaskErrorState(e.toString()));
     }
+  }
+
+  void filterTasks() {
+    if (searchValue.isEmpty) {
+      searchedTasks = [];
+    } else {
+      searchedTasks = tasks
+          .where(
+            (task) =>
+                task.title.toLowerCase().contains(searchValue.toLowerCase()) ||
+                task.description.toLowerCase().contains(
+                  searchValue.toLowerCase(),
+                ),
+          )
+          .toList();
+      log(searchedTasks.toString());
+    }
+    emit(SearchTasksState());
   }
 }

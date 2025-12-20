@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../../../core/utils/app_strings.dart';
 import '../../../../core/utils/service_locator.dart';
@@ -150,7 +149,6 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
     if (_formKey.currentState!.validate()) {
       HomeCubit.get(context).addTask(
         task: TaskModel(
-          id: Uuid().v4(),
           title: titleController.text.trim(),
           description: descriptionController.text.trim(),
           isCompleted: HomeCubit.get(context).showIsCompleted,

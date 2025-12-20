@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:task_manager/feature/Home_Screen/model/task_model.dart';
 import '../../../../core/utils/app_strings.dart';
 
 import '../../viewmodel/cubit.dart';
@@ -7,10 +8,14 @@ import '../../viewmodel/cubit.dart';
 class CustomTaskWidget extends StatelessWidget {
   final int index;
   final HomeCubit homeCubit;
+  final bool isCompleted;
+  final TaskModel task;
   const CustomTaskWidget({
     super.key,
     required this.index,
     required this.homeCubit,
+    required this.isCompleted,
+    required this.task,
   });
 
   @override
@@ -22,7 +27,7 @@ class CustomTaskWidget extends StatelessWidget {
           padding: const EdgeInsets.all(8.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            color: !homeCubit.tasks[index].isCompleted
+            color: isCompleted
                 ? Theme.of(context).primaryColor
                 : Theme.of(context).colorScheme.primaryContainer,
           ),
@@ -33,7 +38,7 @@ class CustomTaskWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(
-                homeCubit.tasks[index].title,
+                task.title,
                 style: Theme.of(context).textTheme.headlineLarge,
               ),
               SizedBox(height: 8),
@@ -46,9 +51,9 @@ class CustomTaskWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    homeCubit.tasks[index].description,
+                    task.description,
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      color: !homeCubit.tasks[index].isCompleted
+                      color: isCompleted
                           ? Theme.of(context).primaryColor
                           : Theme.of(context).colorScheme.primaryContainer,
                     ),
@@ -61,7 +66,7 @@ class CustomTaskWidget extends StatelessWidget {
               Text(
                 DateFormat(
                   'EEEE, MMM d, yyyy',
-                ).format(homeCubit.tasks[index].createdAt),
+                ).format(task.createdAt),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
@@ -106,7 +111,7 @@ class CustomTaskWidget extends StatelessWidget {
           ),
           TextButton(
             onPressed: () async {
-              await homeCubit.deleteTask(taskModel: homeCubit.tasks[index]);
+              await homeCubit.deleteTask(taskModel: task);
               if (context.mounted) {
                 Navigator.of(context).pop();
               }

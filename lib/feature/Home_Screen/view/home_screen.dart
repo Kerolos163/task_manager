@@ -54,6 +54,9 @@ class HomeScreen extends StatelessWidget {
                         taskModel: HomeCubit.get(context).tasks[index],
                       ),
                       child: CustomTaskWidget(
+                        task: HomeCubit.get(context).tasks[index],
+                        isCompleted: HomeCubit.get(context).tasks[index].isCompleted,
+                        
                         index: index,
                         homeCubit: HomeCubit.get(context),
                       ),

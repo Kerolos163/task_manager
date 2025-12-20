@@ -1,5 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:task_manager/core/utils/app_strings.dart';
+import 'package:task_manager/core/utils/service_locator.dart';
+
+import '../model/task_model.dart';
+import '../viewmodel/cubit.dart';
+import '../viewmodel/state.dart';
+import 'widget/custom_model_sheet_body.dart';
+import 'widget/custom_task_widget.dart';
 
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key});
@@ -7,21 +16,73 @@ class SearchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            children: [
-              TextField(
-                decoration: InputDecoration(
-                  hintText: AppStrings.searchTasks,
-                  prefixIcon: Icon(Icons.search),
-                ),
-              ),
-            ],
+      body: BlocProvider.value(
+        value: getIt<HomeCubit>(),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: BlocBuilder<HomeCubit, HomeState>(
+              builder: (context, state) {
+                return Column(
+                  children: [
+                    TextField(
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(color: Colors.black),
+                      decoration: InputDecoration(
+                        hintText: AppStrings.searchTasks,
+                        prefixIcon: Icon(Icons.search),
+                      ),
+                      onChanged: (value) =>
+                          HomeCubit.get(context).setSearchedValue(value),
+                    ),
+                    Expanded(
+                      child: MasonryGridView.count(
+                        physics: const BouncingScrollPhysics(),
+                        padding: const EdgeInsets.all(10),
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 5,
+                        crossAxisSpacing: 5,
+                        itemCount: HomeCubit.get(context).searchedTasks.length,
+                        itemBuilder: (context, index) {
+                          return GestureDetector(
+                            onTap: () => openBottonSheet(
+                              context,
+                              taskModel: HomeCubit.get(
+                                context,
+                              ).searchedTasks[index],
+                            ),
+                            child: CustomTaskWidget(
+                              task: HomeCubit.get(context).searchedTasks[index],
+                              isCompleted: HomeCubit.get(context).searchedTasks[index].isCompleted,
+                              index: index,
+                              homeCubit: HomeCubit.get(context),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
         ),
       ),
+    );
+  }
+
+  Future<dynamic> openBottonSheet(
+    BuildContext context, {
+    TaskModel? taskModel,
+  }) {
+    return showModalBottomSheet(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.white,
+      builder: (context) => CustomModelSheetBody(taskModel: taskModel),
     );
   }
 }
