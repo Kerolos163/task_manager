@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:task_manager/core/utils/app_strings.dart';
-import 'package:task_manager/core/utils/service_locator.dart';
+import '../../../core/utils/app_strings.dart';
+import '../../../core/utils/service_locator.dart';
 
 import '../model/task_model.dart';
 import '../viewmodel/cubit.dart';

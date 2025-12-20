@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../core/extensions/task.dart';
 import '../../../data/app_database.dart';
 import '../model/task_model.dart';
-import '../../../core/extensions/task.dart';
 import 'state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
@@ -19,6 +21,7 @@ class HomeCubit extends Cubit<HomeState> {
   List<TaskModel> tasks = [];
   String searchValue = '';
   List<TaskModel> searchedTasks = [];
+  Timer? debounce;
 
   void toggleShowIsCompleted() {
     showIsCompleted = !showIsCompleted;
@@ -32,8 +35,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   void setSearchedValue(String value) {
     searchValue = value;
-    filterTasks();
-    emit(SearchTasksState());
+    searchTasks();
   }
 
   void addTask({required TaskModel task}) async {
@@ -48,13 +50,13 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   Future<void> getAllTasks() async {
+    tasks = [];
     try {
       emit(GetAllTasksLoadingState());
       final dbTasks = await db.getAllTasks();
       tasks = dbTasks.map((task) => task.toModel()).toList();
       tasks.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-      log(tasks.toString());
-      filterTasks();
+      searchTasks();
       emit(GetAllTasksSuccessState());
     } on Exception catch (e) {
       emit(GetAllTasksErrorState(e.toString()));
@@ -85,21 +87,31 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  void filterTasks() {
-    if (searchValue.isEmpty) {
-      searchedTasks = [];
-    } else {
-      searchedTasks = tasks
-          .where(
-            (task) =>
-                task.title.toLowerCase().contains(searchValue.toLowerCase()) ||
-                task.description.toLowerCase().contains(
-                  searchValue.toLowerCase(),
-                ),
-          )
-          .toList();
-      log(searchedTasks.toString());
-    }
-    emit(SearchTasksState());
+  void searchTasks() {
+    if (debounce?.isActive ?? false) debounce?.cancel();
+    debounce = Timer(const Duration(milliseconds: 350), () {
+      if (searchValue.isEmpty) {
+        searchedTasks = [];
+      } else {
+        searchedTasks = tasks
+            .where(
+              (task) =>
+                  task.title.toLowerCase().contains(
+                    searchValue.toLowerCase(),
+                  ) ||
+                  task.description.toLowerCase().contains(
+                    searchValue.toLowerCase(),
+                  ),
+            )
+            .toList();
+        log(searchedTasks.toString());
+      }
+      emit(SearchTasksState());
+    });
+  }
+
+  dispose() {
+    debounce?.cancel();
+    super.close();
   }
 }

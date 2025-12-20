@@ -10,7 +10,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   ServiceLocator.init();
 
-  insertDummyDataIfEmpty();
+  insertDummyData();
   runApp(const MyApp());
 }
 
