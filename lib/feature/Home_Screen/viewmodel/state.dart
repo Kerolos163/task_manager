@@ -47,3 +47,5 @@ class UpdateTaskErrorState extends HomeState {
 class ChangeSelectedValueState extends HomeState {}
 
 class SearchTasksState extends HomeState {}
+
+class PercentCalculatedState extends HomeState {}

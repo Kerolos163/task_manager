@@ -22,6 +22,7 @@ class HomeCubit extends Cubit<HomeState> {
   List<TaskModel> tasks = [];
   String searchValue = '';
   Timer? debounce;
+  double percent = 0.0;
   StreamSubscription<List<TaskModel>>? _searchSubscription;
 
   void toggleShowIsCompleted() {
@@ -32,11 +33,6 @@ class HomeCubit extends Cubit<HomeState> {
   void changeSelectedValue(String value) {
     selectedValue = value;
     emit(ChangeSelectedValueState());
-  }
-
-  void setSearchedValue(String value) {
-    searchValue = value;
-    // searchTasks();
   }
 
   void addTask({required TaskModel task}) async {
@@ -66,8 +62,21 @@ class HomeCubit extends Cubit<HomeState> {
     _sub?.cancel();
     _sub = db.watchTasks().listen((tasksList) {
       tasks = tasksList;
+      calculatePercent(
+        tasks.where((task) => task.isCompleted).length,
+        tasks.length,
+      );
       emit(GetAllTasksSuccessState());
     });
+  }
+
+  void calculatePercent(int completedTasks, int totalTasks) {
+    if (totalTasks == 0) {
+      percent = 0.0;
+    } else {
+      percent = completedTasks / totalTasks;
+    }
+    emit(PercentCalculatedState());
   }
 
   Future<void> deleteTask({required TaskModel taskModel}) async {

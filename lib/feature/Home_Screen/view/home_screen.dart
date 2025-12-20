@@ -10,6 +10,7 @@ import '../viewmodel/state.dart';
 import 'widget/custom_floating_action_button.dart';
 import 'widget/custom_model_sheet_body.dart';
 import 'widget/custom_task_widget.dart';
+import 'widget/percentage_widget.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -21,8 +22,13 @@ class HomeScreen extends StatelessWidget {
       child: BlocBuilder<HomeCubit, HomeState>(
         builder: (context, state) {
           return Scaffold(
-            appBar: AppBar(title: Text(AppStrings.welcomeMessage), actions: [
-                
+            appBar: AppBar(
+              title: Text(AppStrings.welcomeMessage),
+              actions: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: PercentageWidget(),
+                ),
               ],
             ),
             body: BlocBuilder<HomeCubit, HomeState>(
