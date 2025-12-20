@@ -25,6 +25,7 @@ class HomeCubit extends Cubit<HomeState> {
   StreamSubscription<List<TaskModel>>? _subscription;
 
   String? selectedFilterType;
+  String? selectedFilterStatus;
   String ascending = "Ascending";
 
   void changeSelectedFilterType(String? type) {
@@ -41,7 +42,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(ChangeSelectedFilterTypeState());
   }
 
-  void sortByDate({required String type}) {
+  void sortByDate(String type) {
     if (type == 'Descending') {
       ascending = "Descending";
     } else {
@@ -49,6 +50,16 @@ class HomeCubit extends Cubit<HomeState> {
     }
     listenToTasks();
     emit(SortByDateState());
+  }
+
+  void changeSelectedFilterStatus(String? status) {
+    if (status == selectedFilterStatus) {
+      selectedFilterStatus = null;
+    } else {
+      selectedFilterStatus = status;
+    }
+    listenToTasks();
+    emit(ChangeSelectedFilterStatusState());
   }
 
   void toggleShowIsCompleted() {
@@ -87,7 +98,15 @@ class HomeCubit extends Cubit<HomeState> {
   void listenToTasks() {
     _subscription?.cancel();
     _subscription = db
-        .watchTasks(type: selectedFilterType, ascending: ascending == "Ascending")
+        .watchTasks(
+          type: selectedFilterType,
+          ascending: ascending == "Ascending",
+          isCompleted: selectedFilterStatus == 'Completed'
+              ? true
+              : selectedFilterStatus == 'Not Completed'
+              ? false
+              : null,
+        )
         .listen((tasksList) {
           tasks = tasksList;
           calculatePercent(

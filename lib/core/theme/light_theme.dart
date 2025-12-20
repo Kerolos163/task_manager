@@ -53,6 +53,11 @@ ThemeData lightTheme = ThemeData(
       fontSize: 20.sp,
       fontWeight: FontWeight.w400,
     ),
+    titleMedium: TextStyle(
+      color: Color(0xFFF1F3E0),
+      fontSize: 15.sp,
+      fontWeight: FontWeight.w500,
+    ),
   ),
   inputDecorationTheme: InputDecorationTheme(
     hintStyle: TextStyle(color: Color(0xFF9E9E9E)),

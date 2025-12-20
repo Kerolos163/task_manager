@@ -53,3 +53,5 @@ class PercentCalculatedState extends HomeState {}
 class ChangeSelectedFilterTypeState extends HomeState {}
 
 class SortByDateState extends HomeState {}
+
+class ChangeSelectedFilterStatusState extends HomeState {}

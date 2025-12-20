@@ -62,7 +62,21 @@ class CustomDrawerWidget extends StatelessWidget {
                         selectedItem: HomeCubit.get(context).ascending,
                         types: ['Ascending', 'Descending'],
                         onChanged: (value) {
-                          HomeCubit.get(context).sortByDate(type: value);
+                          HomeCubit.get(context).sortByDate( value);
+                        },
+                      ),
+                      SizedBox(height: 16),
+                      Text(
+                        "Task status",
+                        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                      ),
+                      FilterTypeWidget(
+                        selectedItem: HomeCubit.get(context).selectedFilterStatus,
+                        types: ['Completed', 'Not Completed'],
+                        onChanged: (value) {
+                          HomeCubit.get(context).changeSelectedFilterStatus(value);
                         },
                       ),
                     ],
