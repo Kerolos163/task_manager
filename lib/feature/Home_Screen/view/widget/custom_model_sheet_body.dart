@@ -48,7 +48,7 @@ class _CustomModelSheetBodyState extends State<CustomModelSheetBody> {
     return BlocProvider.value(
       value: getIt<HomeCubit>(),
       child: SizedBox(
-        height: .65.sh,
+        height: .8.sh,
         child: BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) {
             return Form(
