@@ -39,7 +39,7 @@ class FilterTypeWidget extends StatelessWidget {
                   child: Text(
                     e,
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleMedium,
+                    style: Theme.of(context).textTheme.titleSmall,
                   ),
                 ),
               ),
