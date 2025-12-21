@@ -8,6 +8,7 @@ import 'feature/Home_Screen/view/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await ScreenUtil.ensureScreenSize();
   ServiceLocator.init();
 
   insertDummyData();
