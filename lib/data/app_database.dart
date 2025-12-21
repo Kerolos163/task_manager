@@ -70,4 +70,22 @@ class AppDatabase extends _$AppDatabase {
   Future<int> deleteTask(Task task) {
     return delete(tasks).delete(task);
   }
+
+  Future<int> countAllTasks() async {
+    final result = await customSelect(
+      'SELECT COUNT(*) AS total FROM tasks',
+      readsFrom: {tasks},
+    ).getSingle();
+
+    return result.data['total'] as int;
+  }
+
+  Future<int> countCompletedTasks() async {
+    final result = await customSelect(
+      'SELECT COUNT(*) AS completed FROM tasks WHERE is_completed = 1',
+      readsFrom: {tasks},
+    ).getSingle();
+
+    return result.data['completed'] as int;
+  }
 }

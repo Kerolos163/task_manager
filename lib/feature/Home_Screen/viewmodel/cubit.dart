@@ -103,11 +103,13 @@ class HomeCubit extends Cubit<HomeState> {
               ? false
               : null,
         )
-        .listen((tasksList) {
+        .listen((tasksList) async {
           tasks = tasksList;
+          int totalTasks = await db.countAllTasks();
+          int completedTasks = await db.countCompletedTasks();
           calculatePercent(
-            tasks.where((task) => task.isCompleted).length,
-            tasks.length,
+            completedTasks,
+            totalTasks,
           );
           emit(GetAllTasksSuccessState());
         });
