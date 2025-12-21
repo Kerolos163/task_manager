@@ -19,7 +19,6 @@ class HomeCubit extends Cubit<HomeState> {
   String selectedValue = 'Work';
   List<String> taskTypes = ['Work', 'Personal'];
   List<TaskModel> tasks = [];
-  String searchValue = '';
   Timer? debounce;
   double percent = 0.0;
   StreamSubscription<List<TaskModel>>? _subscription;
