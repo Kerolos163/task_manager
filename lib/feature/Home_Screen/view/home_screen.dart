@@ -31,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void listener() {
-    if (controller!.position.pixels + 100 >=
+    if (controller!.position.pixels + 150 >=
         controller!.position.maxScrollExtent) {
       getIt<HomeCubit>().loadMoreTasks();
     }
