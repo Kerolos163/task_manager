@@ -13,8 +13,28 @@ import 'widget/custom_model_sheet_body.dart';
 import 'widget/custom_task_widget.dart';
 import 'widget/percentage_widget.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  late ScrollController? controller;
+  @override
+  void initState() {
+    controller = ScrollController();
+
+    controller!.addListener(listener);
+    super.initState();
+  }
+
+  void listener() {
+    if (controller!.position.pixels == controller!.position.maxScrollExtent) {
+      getIt<HomeCubit>().loadMoreTasks();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +77,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                     Expanded(
                       child: MasonryGridView.count(
+                        controller: controller,
                         physics: const BouncingScrollPhysics(),
                         padding: const EdgeInsets.all(10),
                         crossAxisCount: 2,

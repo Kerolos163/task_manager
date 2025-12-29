@@ -37,6 +37,8 @@ class AppDatabase extends _$AppDatabase {
     bool? isCompleted,
     String? type,
     bool ascending = true,
+    int limit = 10,
+    int offset = 0,
   }) {
     final query = select(tasks);
 
@@ -60,6 +62,8 @@ class AppDatabase extends _$AppDatabase {
     } else {
       query.orderBy([(tbl) => OrderingTerm.desc(tbl.createdAt)]);
     }
+
+    query.limit(limit, offset: offset);
     return query.watch().map((rows) => rows.map((e) => e.toModel()).toList());
   }
 

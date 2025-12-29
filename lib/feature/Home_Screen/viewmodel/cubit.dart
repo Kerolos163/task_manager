@@ -27,13 +27,19 @@ class HomeCubit extends Cubit<HomeState> {
   String? selectedFilterStatus;
   String ascending = "Ascending";
 
+  //! pagination
+  int _page = 0;
+  final int _pageSize = 20;
+  bool _hasMore = true;
+  bool _isLoadingMore = false;
+
   void changeSelectedFilterType(String? type) {
     if (type == selectedFilterType) {
       selectedFilterType = null;
     } else {
       selectedFilterType = type;
     }
-    listenToTasks();
+    listenToTasks(reset: true);
     emit(ChangeSelectedFilterTypeState());
   }
 
@@ -43,7 +49,7 @@ class HomeCubit extends Cubit<HomeState> {
     } else {
       ascending = "Ascending";
     }
-    listenToTasks();
+    listenToTasks(reset: true);
     emit(SortByDateState());
   }
 
@@ -53,7 +59,7 @@ class HomeCubit extends Cubit<HomeState> {
     } else {
       selectedFilterStatus = status;
     }
-    listenToTasks();
+    listenToTasks(reset: true);
     emit(ChangeSelectedFilterStatusState());
   }
 
@@ -90,7 +96,12 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  void listenToTasks() {
+  void listenToTasks({bool reset = true}) async {
+    if (reset) {
+      _page = 0;
+      _hasMore = true;
+      tasks = [];
+    }
     _subscription?.cancel();
     _subscription = db
         .watchTasks(
@@ -101,15 +112,21 @@ class HomeCubit extends Cubit<HomeState> {
               : selectedFilterStatus == 'Not Completed'
               ? false
               : null,
+          limit: _pageSize,
+          offset: _page * _pageSize,
         )
         .listen((tasksList) async {
-          tasks = tasksList;
+          if (tasksList.length < _pageSize) {
+            _hasMore = false;
+          }
+          if (_page == 0) {
+            tasks = tasksList;
+          } else {
+            tasks.addAll(tasksList);
+          }
           int totalTasks = await db.countAllTasks();
           int completedTasks = await db.countCompletedTasks();
-          calculatePercent(
-            completedTasks,
-            totalTasks,
-          );
+          calculatePercent(completedTasks, totalTasks);
           emit(GetAllTasksSuccessState());
         });
   }
@@ -121,6 +138,15 @@ class HomeCubit extends Cubit<HomeState> {
       percent = completedTasks / totalTasks;
     }
     emit(PercentCalculatedState());
+  }
+
+  void loadMoreTasks() {
+    if (!_hasMore || _isLoadingMore) return;
+
+    _isLoadingMore = true;
+    _page++;
+    listenToTasks(reset: false);
+    _isLoadingMore = false;
   }
 
   Future<void> deleteTask({required TaskModel taskModel}) async {
@@ -163,6 +189,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   dispose() {
     debounce?.cancel();
+    _subscription?.cancel();
     super.close();
   }
 }
